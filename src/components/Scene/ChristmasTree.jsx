@@ -103,7 +103,7 @@ const ChristmasTree = ({ gestureRef }) => {
 
     // Generate Geometry
     const { positions, colors, sizes, speeds, randoms, isGift } = useMemo(() => {
-        const count = 5000;
+        const count = 3000;
         const positions = new Float32Array(count * 3);
         const colors = new Float32Array(count * 3);
         const sizes = new Float32Array(count);

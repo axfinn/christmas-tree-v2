@@ -5,9 +5,8 @@ import { Trail, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { useCanonSequencer } from '../logic/CanonSequencer';
 
-const BeatBounce = () => {
+const BeatBounce = ({ isPaused, setIsPaused }) => {
     const ballRef = useRef();
-    const [isPaused, setIsPaused] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
 
     // Audio Logic
@@ -184,7 +183,7 @@ const BeatBounce = () => {
 
         // If we didn't drag much, treat as Click -> Toggle Pause
         if (!hasDraggedRef.current) {
-            setIsPaused(p => !p);
+            setIsPaused(!isPaused);
         }
     };
 

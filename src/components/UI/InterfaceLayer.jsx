@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from 'framer-motion';
 import WebcamController from '../logic/WebcamController';
@@ -8,7 +8,8 @@ import { Canvas } from '@react-three/fiber';
 import BeatBounce from '../Scene/BeatBounce';
 
 const InterfaceLayer = ({ showWishes, setShowWishes, gestureRef }) => {
-    // Note: Music is now handled by the BeatBounce component in the HUD
+    // Music State
+    const [isMusicPaused, setIsMusicPaused] = useState(false);
 
     return (
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-10">
@@ -24,6 +25,7 @@ const InterfaceLayer = ({ showWishes, setShowWishes, gestureRef }) => {
                     <WebcamController
                         gestureRef={gestureRef}
                         onToggleWishes={() => setShowWishes(prev => !prev)}
+                        onToggleMusic={() => setIsMusicPaused(prev => !prev)}
                     />
 
                     {/* Pet Toggle for Wishes */}
@@ -41,7 +43,7 @@ const InterfaceLayer = ({ showWishes, setShowWishes, gestureRef }) => {
                         <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 max-w-lg text-center shadow-[0_0_50px_rgba(0,0,0,0.5)] transform hover:scale-105 transition-transform duration-500 pointer-events-auto">
                             <p className="text-gray-200 text-sm md:text-base leading-relaxed tracking-wide font-light" style={{ fontFamily: '"Playfair Display", serif' }}>
                                 <span className="block mb-3 text-[#FFD700] text-lg">✨ Magic Interaction ✨</span>
-                                Drag to Rotate • Wave to Reveal • High Five to Toggle
+                                Drag to Rotate • Wave to Reveal • OK to Pause
                             </p>
                         </div>
                     </div>
@@ -50,7 +52,7 @@ const InterfaceLayer = ({ showWishes, setShowWishes, gestureRef }) => {
                     <div className="fixed bottom-8 right-8 z-50 pointer-events-auto">
                         <div className="w-48 h-36 rounded-xl overflow-hidden border border-white/30 shadow-[0_0_20px_rgba(255,215,0,0.2)] bg-black/40 backdrop-blur-sm transition-transform hover:scale-105">
                             <Canvas gl={{ alpha: true }}>
-                                <BeatBounce />
+                                <BeatBounce isPaused={isMusicPaused} setIsPaused={setIsMusicPaused} />
                             </Canvas>
                             {/* Overlay Label */}
                             <div className="absolute bottom-2 left-2 text-[10px] text-white/50 font-mono pointer-events-none">
@@ -58,7 +60,7 @@ const InterfaceLayer = ({ showWishes, setShowWishes, gestureRef }) => {
                             </div>
                             {/* Click Hint */}
                             <div className="absolute top-2 right-2 text-white/40 text-[8px]">
-                                CLICK TO PAUSE
+                                {isMusicPaused ? "PAUSED" : "PLAYING"}
                             </div>
                         </div>
                     </div>

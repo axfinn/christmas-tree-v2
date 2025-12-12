@@ -34,7 +34,9 @@ const MainScene = ({ showWishes, gestureRef }) => {
 
     return (
         <Canvas
-            camera={{ position: [0, 10, 35], fov: 35 }} // Start with Cinematic FOV
+            camera={{ position: [0, 10, 35], fov: 35 }}
+            dpr={[1, 1.5]} // Limit pixel ratio for performance
+            gl={{ powerPreference: "high-performance", antialias: false }} // Disable default AA when using PostProcessing
             style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0 }}
         >
             {/* Background Color */}
@@ -42,18 +44,18 @@ const MainScene = ({ showWishes, gestureRef }) => {
 
             <CameraRig isFlying={isFlying} setIsFlying={setIsFlying} />
 
-            {/* Atmosphere */}
-            <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-            <Sparkles size={2} scale={[10, 10, 10]} count={100} speed={0.5} opacity={0.5} color="#ffd700" />
+            {/* Atmosphere - Optimized Counts */}
+            <Stars radius={100} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
+            <Sparkles size={2} scale={[10, 10, 10]} count={50} speed={0.5} opacity={0.5} color="#ffd700" />
 
-            {/* Post Processing - Warmer Bloom */}
-            <EffectComposer disableNormalPass>
+            {/* Post Processing - Optimized */}
+            <EffectComposer disableNormalPass multisampling={0}>
                 <Bloom
                     luminanceThreshold={0.2}
                     luminanceSmoothing={0.9}
                     height={300}
                     intensity={1.2}
-                    levels={8}
+                    levels={6} // Reduced levels
                     mipmapBlur
                 />
                 {/* Vignette */}
@@ -61,7 +63,7 @@ const MainScene = ({ showWishes, gestureRef }) => {
             </EffectComposer>
 
             <Suspense fallback={null}>
-                <Snow count={3000} />
+                <Snow count={1500} />
                 {showWishes && <FloatingWishes />}
                 <ChristmasTree gestureRef={gestureRef} />
 
